@@ -1,0 +1,35 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace TrafficLight
+{
+    public partial class Form1 : Form
+    {
+   
+        public Form1()
+        {
+            InitializeComponent();
+        }
+      
+        private void Form1_Load(object sender, EventArgs e)
+        {
+            this.urlTrafficLight1.Start();
+            this.urlTrafficLight2.Start();
+        }
+
+     
+        private void GameEnded(object sender,uclPoolClub.EventArgsEndGame e)
+        {
+            MessageBox.Show($"Time Consumed : {e.TimeConSumed},total Second: {e.TotalSecond}, total Fess : {e.totalFess}");
+        }
+
+     
+    }
+}
